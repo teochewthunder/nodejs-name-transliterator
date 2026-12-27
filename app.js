@@ -54,10 +54,12 @@ app.post("/transliterate", async (req, res) => {
 		}
 	
 		const data = await response.json();
-
+		const messageItem = data.output?.find(item => item.type === "message");
+		const textResult = messageItem?.content?.[0]?.text;
+		
 		res.json({
 			success: true,
-			result: data.output[1].content[0].text
+			result: textResult
 		});
 	} catch (err) {
 		console.error(err);
