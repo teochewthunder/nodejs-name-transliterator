@@ -38,8 +38,8 @@ app.post("/transliterate", async (req, res) => {
 					"Content-Type": "application/json"
 				},
 				body: JSON.stringify({
-					model: "gpt-5",
-					input: prompt
+					"model": "gpt-4o-mini",
+					"input": prompt
 				})
 			}
 		);
